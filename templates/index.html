@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopMate AI | Smart Shopping</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">Shop<span>Mate</span><small> AI ✦</small></a>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Shop</a>
+        <a href="#categories">Categories</a>
+    </nav>
+
+    <button class="cart-button" onclick="toggleCart()">
+        🛒 Cart <span id="cartCount">0</span>
+    </button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">✦ THE FUTURE OF SMART SHOPPING</div>
+        <h1>Find Your Next<br><span>Favourite Thing.</span></h1>
+        <p>Discover amazing products, enjoy exclusive deals and let AI find exactly what you need.</p>
+        <a href="#products" class="hero-button">Explore Collection →</a>
+        <div class="hero-note">💜 Smarter choices. Happier shopping.</div>
+    </div>
+
+    <div class="hero-art">
+        <div class="floating-card card-one">🎧<br><small>Tech & Gadgets</small></div>
+        <div class="hero-circle">🛍️</div>
+        <div class="floating-card card-two">✨<br><small>Special Deals</small></div>
+    </div>
+</section>
+
+<section class="features">
+    <div>🚚 <span>Demo Free Delivery</span></div>
+    <div>🔒 <span>Secure Shopping Concept</span></div>
+    <div>🤖 <span>AI Shopping Support</span></div>
+    <div>💜 <span>Curated Products</span></div>
+</section>
+
+<section class="categories section" id="categories">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">EXPLORE YOUR STYLE</p>
+            <h2>Shop by Category</h2>
+        </div>
+    </div>
+
+    <div class="category-grid">
+        <button onclick="filterCategory('Electronics')">🎧<span>Electronics</span></button>
+        <button onclick="filterCategory('Fashion')">👗<span>Fashion</span></button>
+        <button onclick="filterCategory('Beauty')">💄<span>Beauty</span></button>
+        <button onclick="filterCategory('Home')">🏡<span>Home</span></button>
+        <button onclick="filterCategory('Accessories')">🎒<span>Accessories</span></button>
+    </div>
+</section>
+
+<section class="products-section section" id="products">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">HANDPICKED FOR YOU</p>
+            <h2>Discover Our Collection</h2>
+            <p class="muted">Little things that make life better.</p>
+        </div>
+        <input type="text" id="searchInput" placeholder="🔍 Search products..." oninput="searchProducts()">
+    </div>
+
+    <div class="filter-row">
+        <button class="filter active" onclick="filterCategory('All', this)">All Products</button>
+        <button class="filter" onclick="filterCategory('Electronics', this)">Electronics</button>
+        <button class="filter" onclick="filterCategory('Fashion', this)">Fashion</button>
+        <button class="filter" onclick="filterCategory('Beauty', this)">Beauty</button>
+        <button class="filter" onclick="filterCategory('Home', this)">Home</button>
+        <button class="filter" onclick="filterCategory('Accessories', this)">Accessories</button>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="offer-banner">
+    <div>
+        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+        <h2>Good Finds. Great Prices. 💜</h2>
+        <p>Explore our specially selected demo deals.</p>
+    </div>
+    <a href="#products">Shop Deals →</a>
+</section>
+
+<section class="assistant-section section" id="assistant">
+    <div class="assistant-info">
+        <p class="eyebrow">YOUR PERSONAL SHOPPING PARTNER</p>
+        <h2>Meet ShopMate <span>AI ✨</span></h2>
+        <p>Not sure what to buy? Let our AI shopping assistant help you find the perfect product.</p>
+        <ul>
+            <li>✓ Personalized recommendations</li>
+            <li>✓ Product comparisons</li>
+            <li>✓ Budget-friendly suggestions</li>
+            <li>✓ Instant shopping assistance</li>
+        </ul>
+    </div>
+
+    <div class="chat-box">
+        <div class="chat-header">
+            <div class="bot-avatar">🤖</div>
+            <div>
+                <strong>ShopMate AI</strong>
+                <small>● Your shopping buddy is online</small>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                Hey there! 💜 I'm ShopMate, your personal shopping assistant. Tell me what you're looking for and I'll help you find something amazing!
+            </div>
+        </div>
+
+        <div class="quick-replies">
+            <button onclick="sendQuick('Recommend a product for me')">✨ Recommend products</button>
+            <button onclick="sendQuick('Show me budget-friendly products')">💰 Budget finds</button>
+            <button onclick="sendQuick('Suggest a gift')">🎁 Gift ideas</button>
+            <button onclick="sendQuick('What offers are available?')">🏷️ Offers</button>
+        </div>
+
+        <form class="chat-input" id="chatForm">
+            <input id="chatInput" type="text" placeholder="Ask me anything about shopping..." autocomplete="off">
+            <button type="submit">➤</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <a href="#" class="logo">Shop<span>Mate</span><small> AI ✦</small></a>
+    <p>Your smarter way to shop. Made with 💜</p>
+    <p class="footer-note">© 2026 ShopMate AI · Educational Mini Project</p>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<aside class="cart-panel" id="cartPanel">
+    <div class="cart-heading">
+        <h2>🛒 Your Cart</h2>
+        <button onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+        <h3>Total: <span id="cartTotal">₹0</span></h3>
+        <button onclick="checkout()">Continue to Checkout</button>
+        <small>Demo only. No real payment is processed.</small>
+    </div>
+</aside>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
